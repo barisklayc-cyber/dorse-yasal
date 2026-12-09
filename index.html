@@ -87,14 +87,14 @@ a{color:inherit}
   conic-gradient(from 168deg at 36px 4px,rgba(255,210,130,0) 0deg,rgba(255,210,130,.28) 10deg,rgba(255,210,130,.28) 22deg,rgba(255,210,130,0) 34deg)}
 
 /* Tır */
-.pano .tir-kutu{display:block;position:fixed;z-index:3;left:max(2vw,10px);bottom:calc(var(--yol)*.24);width:clamp(230px,34vw,500px);pointer-events:none}
+.pano .tir-kutu{display:block;position:fixed;z-index:3;left:max(2vw,10px);bottom:calc(var(--yol)*.24);width:clamp(250px,38vw,560px);pointer-events:none}
 .tir{display:block;width:100%;height:auto;filter:brightness(calc(1 - var(--gece)*.5))}
 .tir .teker{transform-box:fill-box;transform-origin:center}
 .tir-kutu .govde{animation:titre .18s steps(2) infinite}
 @keyframes titre{50%{transform:translateY(.6px)}}
-.far{position:absolute;right:-46%;bottom:9%;width:50%;height:46%;opacity:var(--gece);
+.far{position:absolute;right:-48%;bottom:25%;width:50%;height:30%;opacity:var(--gece);
   background:linear-gradient(90deg,rgba(255,240,190,.55),rgba(255,240,190,0));clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);filter:blur(2px)}
-.duman{position:absolute;left:73.5%;top:-2%;width:14px;height:14px}
+.duman{position:absolute;left:71%;top:0;width:14px;height:14px}
 .duman i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:rgba(210,214,218,.7);opacity:0}
 .suruyor .duman i{animation:puf 1s ease-out infinite}
 .suruyor .duman i:nth-child(2){animation-delay:.33s}
@@ -107,10 +107,17 @@ a{color:inherit}
 .pano .logo{color:#fff;font-size:20px}
 .pano .hud .gosterge{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;letter-spacing:.04em}
 .gosterge span{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);padding:5px 9px;border-radius:6px;white-space:nowrap}
-.pano .hud .rota{display:block;position:relative;flex:0 1 240px;height:16px}
-.rota::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:rgba(255,255,255,.35)}
-.rota i{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;opacity:.6}
-.rota b{position:absolute;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:3px;background:var(--turuncu);box-shadow:0 0 0 2px #fff}
+.pano .hud .rota{display:block;position:relative;flex:0 1 330px;height:38px}
+.rota-yol{position:absolute;left:12px;right:12px;top:21px;height:8px;border-radius:8px;background:#262f35;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);overflow:hidden}
+.rota-yol::after{content:"";position:absolute;left:3px;right:3px;top:3.5px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px)}
+.rota-dolu{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:linear-gradient(90deg,#ffcf6b,#e4572e)}
+.plaka{position:absolute;top:18px;transform:translateX(-50%);height:14px;min-width:24px;padding:0 3px 0 7px;border-radius:3px;border:1px solid #1d2a33;background:#fff;color:#1d2a33;
+  font:800 9px/12px var(--font);letter-spacing:.02em;cursor:pointer;background:#aeb8be;color:#4d5a61;border-color:#3a464c;box-shadow:inset 4px 0 0 #5b6f8f;z-index:1;transition:transform .25s,opacity .25s,box-shadow .25s}
+.plaka:hover{background:#fff;color:#1d2a33}
+.plaka.gecti{background:#fff;color:#1d2a33;border-color:#1d2a33;box-shadow:inset 4px 0 0 #2457a6}
+.plaka.aktif{background:#fff;color:#1d2a33;transform:translateX(-50%) scale(1.3);box-shadow:inset 4px 0 0 #2457a6,0 0 0 2px #ffb648,0 4px 10px rgba(0,0,0,.4);z-index:2}
+.rota-tir{position:absolute;top:0;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));width:30px;height:14px;margin-left:-15px;transition:left .08s linear}
+.rota-tir svg{display:block;width:100%;height:100%}
 .pano .levha-nav a{background:var(--otoyol);border:2px solid #fff;outline:1px solid var(--otoyol);font-size:12px;padding:5px 9px}
 .pano .levha-nav a[aria-current]{background:#fff;color:var(--otoyol)}
 
@@ -143,17 +150,25 @@ a{color:inherit}
 @keyframes it{50%{transform:translateX(8px)}}
 
 /* Geliştirici */
-.imza{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.rozet{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:var(--mavi);color:#fff;display:grid;place-items:center;font-weight:900;letter-spacing:.04em;border:3px solid var(--koyu)}
-.imza small{display:block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#5d6d75}
-.imza h2{margin:0;font-size:clamp(24px,2.6vw,36px)}
+.mola{max-width:390px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--koyu);border-radius:18px;padding:16px 20px 18px;border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 10px 28px rgba(0,0,0,.18),0 0 calc(var(--gece)*50px) rgba(255,196,110,calc(var(--gece)*.35))}
+.mola-ust{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mavi)}
+.mola-ust svg{width:15px;height:20px;flex:0 0 auto}
+.mola-etiket{margin:14px 0 2px;font-size:13px;color:#6a7a82}
+.mola h2{margin:0 0 8px;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.mola p{margin:0;font-size:15px;line-height:1.5;color:#3f4e56}
+.mola .mola-etiket{margin:14px 0 2px;font-size:13px;color:#6a7a82}
+.mola-posta{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--mavi);text-decoration:none;border-bottom:1px solid rgba(31,95,168,.4)}
+.mola-posta:hover{border-bottom-color:currentColor}
+.direk-ince{width:4px;height:clamp(18px,6vh,80px);margin-left:48px;background:linear-gradient(90deg,#4d585e,#727e85)}
 
 /* Varış */
 .magazalar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
-.magaza{display:inline-flex;flex-direction:column;justify-content:center;min-width:150px;padding:9px 16px;border-radius:12px;background:#0d0f12;color:#fff;font-weight:900;font-size:19px;letter-spacing:-.01em;border:2px solid #0d0f12}
-.magaza small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ffd25a}
-.magaza.ikinci{background:transparent;color:var(--koyu);border-color:var(--koyu)}
-.magaza.ikinci small{color:#7a6a3a}
+.magaza{display:inline-flex;align-items:center;gap:14px;padding:11px 22px 11px 18px;border-radius:14px;background:#0d0f12;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.1;position:relative;overflow:hidden}
+.magaza>span{display:flex;flex-direction:column}
+.magaza small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd25a;margin-bottom:2px}
+.magaza::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:parilti 3.6s ease-in-out infinite}
+@keyframes parilti{0%,60%{left:-60%}100%{left:130%}}
 .yasal{list-style:none;padding:12px 0 0;margin:12px 0 0;border-top:2px dashed rgba(29,42,51,.25);display:grid;gap:4px;font-size:14px}
 .yasal a{color:var(--koyu);font-weight:700}
 .tabela .telif{font-size:12px;color:#66747b;margin-top:10px}
@@ -176,7 +191,7 @@ a{color:inherit}
   .giris .giris-metin{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .bulut,.kaydir b,.tir-kutu .govde,.suruyor .duman i{animation:none}
+  .bulut,.kaydir b,.tir-kutu .govde,.suruyor .duman i,.magaza::after{animation:none}
 }
 </style>
 </head>
@@ -209,41 +224,65 @@ a{color:inherit}
 
 <div class="tir-kutu" aria-hidden="true">
   <div class="govde">
-    <svg class="tir" viewBox="0 0 525 164" xmlns="http://www.w3.org/2000/svg">
-      <!-- egzoz -->
-      <rect x="386" y="6" width="9" height="112" rx="3" fill="#8f9aa0" stroke="#1d2a33" stroke-width="2"/>
+    <svg class="tir" viewBox="0 0 606 178" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="kromG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfc"/><stop offset=".45" stop-color="#a7b2b8"/><stop offset=".55" stop-color="#eef2f4"/><stop offset="1" stop-color="#7d888e"/></linearGradient>
+        <radialGradient id="jantG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c3ccd1"/><stop offset="1" stop-color="#7d888e"/></radialGradient>
+        <linearGradient id="boyaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8350"/><stop offset=".5" stop-color="#e4572e"/><stop offset="1" stop-color="#b3331a"/></linearGradient>
+        <linearGradient id="dorseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e0d2"/></linearGradient>
+        <linearGradient id="camG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f3ff"/><stop offset=".6" stop-color="#6fb6dc"/><stop offset="1" stop-color="#2c5f86"/></linearGradient>
+        <linearGradient id="seritG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb648"/><stop offset=".55" stop-color="#e4572e"/><stop offset="1" stop-color="#b3331a"/></linearGradient>
+        <radialGradient id="parlakG"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- çift krom egzoz -->
+      <rect x="428" y="8" width="7" height="124" rx="3" fill="url(#kromG)" stroke="#1d2a33" stroke-width="1.5"/>
+      <rect x="438" y="12" width="7" height="120" rx="3" fill="url(#kromG)" stroke="#1d2a33" stroke-width="1.5"/>
       <!-- dorse -->
-      <rect x="8" y="16" width="336" height="102" rx="5" fill="#f4efe3" stroke="#1d2a33" stroke-width="3"/>
-      <rect x="10" y="96" width="332" height="9" fill="#e4572e"/>
-      <rect x="10" y="105" width="332" height="3" fill="#1d2a33" opacity=".18"/>
-      <text x="176" y="80" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="58" letter-spacing="7" fill="#1d2a33">DORSE</text>
-      <text x="176" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="3" fill="#6b7a82">YÜK SENİN · YOL SENİN</text>
-      <!-- şasi -->
-      <rect x="8" y="118" width="500" height="9" fill="#2a3439"/>
-      <rect x="12" y="126" width="6" height="18" fill="#2a3439"/>
-      <rect x="30" y="126" width="128" height="4" fill="#1d2a33" opacity=".5"/>
-      <!-- kabin -->
-      <path d="M398 124 L398 30 Q398 16 412 16 L486 16 Q500 16 502 30 L509 98 Q511 112 507 124 Z" fill="#e4572e" stroke="#1d2a33" stroke-width="3"/>
-      <rect x="400" y="10" width="106" height="7" rx="3.5" fill="#1d2a33"/>
-      <circle cx="420" cy="8" r="3" fill="#ffb648"/><circle cx="453" cy="8" r="3" fill="#ffb648"/><circle cx="486" cy="8" r="3" fill="#ffb648"/>
-      <path d="M416 30 L488 30 L495 72 L416 72 Z" fill="#9fd3ea" stroke="#1d2a33" stroke-width="2.5"/>
-      <path d="M430 34 L446 34 L432 68 L422 68 Z" fill="#fff" opacity=".45"/>
-      <path d="M412 80 L412 120" stroke="#1d2a33" stroke-width="2" opacity=".5"/>
-      <rect x="420" y="82" width="16" height="4" rx="2" fill="#1d2a33" opacity=".6"/>
-      <path d="M505 34 l10 2 l0 26 l-8 0" fill="none" stroke="#1d2a33" stroke-width="3"/>
-      <rect x="494" y="116" width="22" height="13" rx="3" fill="#1d2a33"/>
-      <rect x="502" y="101" width="9" height="9" rx="2" fill="#ffe7a1" stroke="#1d2a33" stroke-width="1.5"/>
-      <rect x="430" y="108" width="42" height="17" rx="7" fill="#c9d1d5" stroke="#1d2a33" stroke-width="2"/>
-      <!-- çamurluklar -->
-      <path d="M340 140 a24 24 0 0 1 46 0" fill="none" stroke="#1d2a33" stroke-width="5"/>
-      <path d="M455 140 a24 24 0 0 1 46 0" fill="none" stroke="#1d2a33" stroke-width="5"/>
-      <path d="M30 140 a22 22 0 0 1 44 0 M70 140 a22 22 0 0 1 44 0 M110 140 a22 22 0 0 1 44 0" fill="none" stroke="#1d2a33" stroke-width="5"/>
+      <rect x="8" y="18" width="404" height="106" rx="6" fill="url(#dorseG)" stroke="#1d2a33" stroke-width="3"/>
+      <rect x="9.5" y="19.5" width="401" height="8" rx="4" fill="#1d2a33"/>
+      <rect x="30" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="33.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/><rect x="92" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="95.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/><rect x="154" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="157.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/><rect x="216" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="219.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/><rect x="278" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="281.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/><rect x="340" y="20" width="7" height="4" rx="1.5" fill="#ffb648"/><circle cx="343.5" cy="22" r="8" fill="url(#parlakG)" style="opacity:var(--gece)"/>
+      <path d="M44 32V84 M74 32V84 M104 32V84 M134 32V84 M164 32V84 M194 32V84 M224 32V84 M254 32V84 M284 32V84 M314 32V84 M344 32V84 M374 32V84" stroke="#1d2a33" stroke-opacity=".05" stroke-width="2"/>
+      <rect x="13" y="36" width="4" height="10" rx="1" fill="#8f9aa0"/><rect x="13" y="64" width="4" height="10" rx="1" fill="#8f9aa0"/>
+      <text x="213" y="79" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="52" letter-spacing="9" fill="#e4572e" opacity=".35">DORSE</text>
+      <text x="210" y="76" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="52" letter-spacing="9" fill="#1d2a33">DORSE</text>
+      <rect x="9.5" y="88" width="401" height="2.5" fill="#e4572e"/>
+      <rect x="9.5" y="93" width="401" height="20" fill="url(#seritG)"/>
+      <text x="210" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" letter-spacing="5" fill="#ffffff">YÜK SENİN   •   YOL SENİN</text>
+      <rect x="190" y="115" width="6" height="4" rx="1.5" fill="#ffb648"/><rect x="260" y="115" width="6" height="4" rx="1.5" fill="#ffb648"/><rect x="330" y="115" width="6" height="4" rx="1.5" fill="#ffb648"/>
+      <rect x="5" y="104" width="6" height="12" rx="1.5" fill="#d8322a"/>
+      <!-- dorse şasi, koruma, ayak -->
+      <rect x="8" y="124" width="404" height="8" fill="#2a3439"/>
+      <rect x="10" y="130" width="24" height="7" rx="1" fill="#2a3439"/>
+      <rect x="184" y="134" width="150" height="5" rx="2.5" fill="url(#kromG)" stroke="#1d2a33" stroke-width="1"/>
+      <rect x="352" y="130" width="6" height="26" fill="#3a464c"/><rect x="346" y="154" width="18" height="4" rx="1" fill="#3a464c"/>
+      <path d="M34 152a26 26 0 0 1 26 -26H144a26 26 0 0 1 26 26" fill="none" stroke="#1d2a33" stroke-width="6"/>
+      <rect x="24" y="140" width="8" height="28" rx="2" fill="#1d2a33"/>
+      <!-- çekici şasi -->
+      <rect x="368" y="128" width="218" height="9" fill="#2a3439"/>
+      <rect x="376" y="121" width="42" height="7" rx="2" fill="#3a464c"/>
+      <!-- tavan rüzgarlığı + kabin -->
+      <path d="M454 32 Q458 6 506 5 L548 5 Q562 5 564 18 L454 32 Z" fill="url(#boyaG)" stroke="#1d2a33" stroke-width="2.5"/>
+      <path d="M452 138 L452 34 Q452 18 470 17 L566 16 Q580 16 583 30 L592 110 Q594 128 588 138 Z" fill="url(#boyaG)" stroke="#1d2a33" stroke-width="3"/>
+      <path d="M455 98 C500 94 542 86 590 72" stroke="#ffd25a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M455 106 C505 102 546 94 591 82" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
+      <rect x="456" y="11" width="132" height="7" rx="3.5" fill="#1d2a33"/>
+      <g fill="#ffb648"><circle cx="472" cy="9" r="3"/><circle cx="496" cy="9" r="3"/><circle cx="520" cy="9" r="3"/><circle cx="544" cy="9" r="3"/><circle cx="568" cy="9" r="3"/></g>
+      <g fill="url(#parlakG)" style="opacity:var(--gece)"><circle cx="472" cy="9" r="9"/><circle cx="496" cy="9" r="9"/><circle cx="520" cy="9" r="9"/><circle cx="544" cy="9" r="9"/><circle cx="568" cy="9" r="9"/></g>
+      <path d="M472 32 L566 30 L574 74 L472 76 Z" fill="url(#camG)" stroke="#1d2a33" stroke-width="2.5"/>
+      <path d="M490 34 L512 34 L494 72 L478 72 Z" fill="#fff" opacity=".35"/><path d="M518 34 L526 34 L508 72 L502 72 Z" fill="#fff" opacity=".25"/>
+      <path d="M468 80 L468 134 M468 80 L562 80" stroke="#1d2a33" stroke-opacity=".4" stroke-width="2" fill="none"/>
+      <rect x="476" y="86" width="20" height="5" rx="2.5" fill="url(#kromG)" stroke="#1d2a33" stroke-width=".8"/>
+      <path d="M588 36 L600 38 L600 42" stroke="#1d2a33" stroke-width="3" fill="none"/><rect x="596" y="40" width="9" height="28" rx="3" fill="#1d2a33"/>
+      <rect x="590" y="95" width="8" height="5" rx="2" fill="#ffb648"/>
+      <rect x="587" y="103" width="13" height="11" rx="3" fill="#fff6d0" stroke="#1d2a33" stroke-width="1.5"/>
+      <rect x="573" y="123" width="31" height="15" rx="4" fill="url(#kromG)" stroke="#1d2a33" stroke-width="2"/>
+      <rect x="440" y="116" width="58" height="22" rx="10" fill="url(#kromG)" stroke="#1d2a33" stroke-width="2"/>
+      <path d="M455 116V138M483 116V138" stroke="#1d2a33" stroke-opacity=".45" stroke-width="2"/>
+      <rect x="506" y="112" width="26" height="4" rx="1" fill="url(#kromG)" stroke="#1d2a33" stroke-width=".8"/><rect x="506" y="124" width="26" height="4" rx="1" fill="url(#kromG)" stroke="#1d2a33" stroke-width=".8"/>
+      <path d="M366 152a26 26 0 0 1 52 0M530 152a26 26 0 0 1 52 0" fill="none" stroke="#1d2a33" stroke-width="6"/>
+      <rect x="421" y="138" width="9" height="30" rx="2" fill="#1d2a33"/><circle cx="425.5" cy="160" r="2" fill="#c3ccd1"/>
       <!-- tekerler -->
-      <g class="teker" data-x="52"><circle cx="52" cy="142" r="19" fill="#1a2024"/><circle cx="52" cy="142" r="9.5" fill="#a3adb2"/><path d="M52 133 v18 M43 142 h18" stroke="#1a2024" stroke-width="2.5"/></g>
-      <g class="teker"><circle cx="92" cy="142" r="19" fill="#1a2024"/><circle cx="92" cy="142" r="9.5" fill="#a3adb2"/><path d="M92 133 v18 M83 142 h18" stroke="#1a2024" stroke-width="2.5"/></g>
-      <g class="teker"><circle cx="132" cy="142" r="19" fill="#1a2024"/><circle cx="132" cy="142" r="9.5" fill="#a3adb2"/><path d="M132 133 v18 M123 142 h18" stroke="#1a2024" stroke-width="2.5"/></g>
-      <g class="teker"><circle cx="363" cy="142" r="19" fill="#1a2024"/><circle cx="363" cy="142" r="9.5" fill="#a3adb2"/><path d="M363 133 v18 M354 142 h18" stroke="#1a2024" stroke-width="2.5"/></g>
-      <g class="teker"><circle cx="478" cy="142" r="19" fill="#1a2024"/><circle cx="478" cy="142" r="9.5" fill="#d9442a"/><path d="M478 133 v18 M469 142 h18" stroke="#1a2024" stroke-width="2.5"/></g>
+      <g class="teker"><circle cx="60" cy="152" r="21" fill="#15191c"/><circle cx="60" cy="152" r="17" fill="none" stroke="#2b3237" stroke-width="2"/><circle cx="60" cy="152" r="14" fill="url(#jantG)" stroke="#1d2a33" stroke-width="1.5"/><path d="M60 140V164M48 152H72M51.5 143.5L68.5 160.5M68.5 143.5L51.5 160.5" stroke="#6a767c" stroke-width="2"/><circle cx="60" cy="152" r="4.5" fill="#1d2a33"/></g><g class="teker"><circle cx="102" cy="152" r="21" fill="#15191c"/><circle cx="102" cy="152" r="17" fill="none" stroke="#2b3237" stroke-width="2"/><circle cx="102" cy="152" r="14" fill="url(#jantG)" stroke="#1d2a33" stroke-width="1.5"/><path d="M102 140V164M90 152H114M93.5 143.5L110.5 160.5M110.5 143.5L93.5 160.5" stroke="#6a767c" stroke-width="2"/><circle cx="102" cy="152" r="4.5" fill="#1d2a33"/></g><g class="teker"><circle cx="144" cy="152" r="21" fill="#15191c"/><circle cx="144" cy="152" r="17" fill="none" stroke="#2b3237" stroke-width="2"/><circle cx="144" cy="152" r="14" fill="url(#jantG)" stroke="#1d2a33" stroke-width="1.5"/><path d="M144 140V164M132 152H156M135.5 143.5L152.5 160.5M152.5 143.5L135.5 160.5" stroke="#6a767c" stroke-width="2"/><circle cx="144" cy="152" r="4.5" fill="#1d2a33"/></g><g class="teker"><circle cx="392" cy="152" r="21" fill="#15191c"/><circle cx="392" cy="152" r="17" fill="none" stroke="#2b3237" stroke-width="2"/><circle cx="392" cy="152" r="14" fill="url(#jantG)" stroke="#1d2a33" stroke-width="1.5"/><path d="M392 140V164M380 152H404M383.5 143.5L400.5 160.5M400.5 143.5L383.5 160.5" stroke="#6a767c" stroke-width="2"/><circle cx="392" cy="152" r="4.5" fill="#1d2a33"/></g><g class="teker"><circle cx="556" cy="152" r="21" fill="#15191c"/><circle cx="556" cy="152" r="17" fill="none" stroke="#2b3237" stroke-width="2"/><circle cx="556" cy="152" r="14" fill="url(#jantG)" stroke="#1d2a33" stroke-width="1.5"/><path d="M556 140V164M544 152H568M547.5 143.5L564.5 160.5M564.5 143.5L547.5 160.5" stroke="#6a767c" stroke-width="2"/><circle cx="556" cy="152" r="4.5" fill="#e4572e"/></g>
     </svg>
     <div class="duman"><i></i><i></i><i></i></div>
   </div>
@@ -254,7 +293,7 @@ a{color:inherit}
   <div class="duraklar-iz">
     <div class="on-katman" aria-hidden="true"></div>
 
-    <section class="durak giris" id="d-baslangic" data-sehir="İstanbul" data-km="0">
+    <section class="durak giris" id="d-baslangic" data-plaka="34" data-sehir="İstanbul" data-km="0">
       <span class="ust-etiket">İstanbul · 0 km · 06:00</span>
       <h1>Dorse</h1>
       <p class="slogan">Yük senin, yol senin.</p>
@@ -262,7 +301,7 @@ a{color:inherit}
       <span class="kaydir">Kaydır, yola çıkalım <b>→</b></span>
     </section>
 
-    <section class="durak" id="d-sirket" data-sehir="Kocaeli" data-km="100">
+    <section class="durak" id="d-sirket" data-plaka="41" data-sehir="Kocaeli" data-km="100">
       <div class="tabela">
         <div class="tabela-ust"><span>Km 100</span><span>Kocaeli</span></div>
         <div class="tabela-govde">
@@ -274,7 +313,7 @@ a{color:inherit}
       <div class="direkler" aria-hidden="true"><i></i><i></i></div>
     </section>
 
-    <section class="durak" id="d-sefer" data-sehir="Bolu" data-km="260">
+    <section class="durak" id="d-sefer" data-plaka="14" data-sehir="Bolu" data-km="260">
       <div class="tabela">
         <div class="tabela-ust"><span>Km 260</span><span>Bolu</span></div>
         <div class="tabela-govde">
@@ -287,7 +326,7 @@ a{color:inherit}
       <div class="direkler" aria-hidden="true"><i></i><i></i></div>
     </section>
 
-    <section class="durak" id="d-filo" data-sehir="Ankara" data-km="450">
+    <section class="durak" id="d-filo" data-plaka="06" data-sehir="Ankara" data-km="450">
       <div class="tabela">
         <div class="tabela-ust"><span>Km 450</span><span>Ankara</span></div>
         <div class="tabela-govde">
@@ -300,7 +339,7 @@ a{color:inherit}
       <div class="direkler" aria-hidden="true"><i></i><i></i></div>
     </section>
 
-    <section class="durak" id="d-piyasa" data-sehir="Nevşehir" data-km="730">
+    <section class="durak" id="d-piyasa" data-plaka="50" data-sehir="Nevşehir" data-km="730">
       <div class="tabela">
         <div class="tabela-ust"><span>Km 730</span><span>Nevşehir</span></div>
         <div class="tabela-govde">
@@ -312,7 +351,7 @@ a{color:inherit}
       <div class="direkler" aria-hidden="true"><i></i><i></i></div>
     </section>
 
-    <section class="durak" id="d-lig" data-sehir="Sivas" data-km="960">
+    <section class="durak" id="d-lig" data-plaka="58" data-sehir="Sivas" data-km="960">
       <div class="tabela">
         <div class="tabela-ust"><span>Km 960</span><span>Sivas</span></div>
         <div class="tabela-govde">
@@ -325,30 +364,31 @@ a{color:inherit}
       <div class="direkler" aria-hidden="true"><i></i><i></i></div>
     </section>
 
-    <section class="durak" id="d-gelistirici" data-sehir="Erzurum" data-km="1270">
-      <div class="tabela">
-        <div class="tabela-ust mavi"><span>Mola</span><span>Dinlenme tesisi</span></div>
-        <div class="tabela-govde">
-          <div class="imza">
-            <span class="rozet" aria-hidden="true">BBK</span>
-            <div><small>Geliştirici</small><h2>Baran Barış Kalaycı</h2></div>
-          </div>
-          <p>Dorse tek kişilik bir ekipten çıkıyor: tasarım, kod, ekonomi dengesi ve destek e-postaları aynı masada.</p>
-          <p>Önerin, hata bildirimin ya da selamın varsa yaz: <a href="mailto:destekdorse@gmail.com">destekdorse@gmail.com</a></p>
+    <section class="durak hafif" id="d-gelistirici" data-sehir="Erzurum" data-km="1270" data-plaka="25">
+      <div class="mola">
+        <div class="mola-ust">
+          <svg viewBox="0 0 20 26" aria-hidden="true"><path d="M4 3H16Q13.6 9 12.4 12.5Q13.8 16.5 14.4 21H5.6Q6.2 16.5 7.6 12.5Q6.4 9 4 3Z" fill="#fff" stroke="#1f5fa8" stroke-width="1.4"/><path d="M6.4 9H13.6Q12.8 11 12.4 12.5Q13.8 16.5 14.4 21H5.6Q6.2 16.5 7.6 12.5Q7.2 11 6.4 9Z" fill="#b8401f"/><path d="M2 23.5H18" stroke="#1f5fa8" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Mola · Erzurum</span>
         </div>
+        <p class="mola-etiket">Geliştirici</p>
+        <h2>Baran Barış Kalaycı</h2>
+        <p>Dorse'yi tek başına geliştiren bağımsız geliştirici. Önerin ya da hata bildirimin varsa yaz, hepsini okurum.</p>
+        <a class="mola-posta" href="mailto:destekdorse@gmail.com">destekdorse@gmail.com</a>
       </div>
-      <div class="direkler" aria-hidden="true"><i></i><i></i></div>
+      <div class="direk-ince" aria-hidden="true"></div>
     </section>
 
-    <section class="durak" id="d-varis" data-sehir="Kars" data-km="1470">
+    <section class="durak" id="d-varis" data-plaka="36" data-sehir="Kars" data-km="1470">
       <div class="tabela">
         <div class="tabela-ust koyu"><span>Varış</span><span>Km 1470 · Kars</span></div>
         <div class="tabela-govde">
           <h2>Yolculuk App Store'da başlıyor</h2>
-          <p>Dorse önce iPhone'a geliyor. Android sürümü sırada.</p>
+          <p>Dorse iPhone için hazırlanıyor. Yayına çıktığı gün buradan indirebileceksin.</p>
           <div class="magazalar">
-            <span class="magaza" aria-disabled="true"><small>Yakında</small>App Store</span>
-            <span class="magaza ikinci" aria-disabled="true"><small>Sırada</small>Google Play</span>
+            <span class="magaza" aria-disabled="true">
+              <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="5.5" y="18.3" width="5" height="1.7" rx=".85" fill="#fff"/></svg>
+              <span><small>Yakında</small>App Store</span>
+            </span>
           </div>
           <ul class="yasal">
             <li><a href="gizlilik.html">Gizlilik Politikası ve KVKK Aydınlatma Metni</a></li>
@@ -376,7 +416,7 @@ a{color:inherit}
   var iz=$('.duraklar-iz'),onK=$('.on-katman'),uzak=$('#uzak'),orta=$('#orta'),yolK=$('#yolKatman'),gok=$('#gok');
   var gunes=$('#gunes'),ay=$('#ay'),tirKutu=$('.tir-kutu'),tekerler=[].slice.call(document.querySelectorAll('.teker'));
   var kmEl=$('#km'),saatEl=$('#saat'),sehirEl=$('#sehir'),rotaEl=$('.rota'),navA=[].slice.call(document.querySelectorAll('.levha-nav a')),isaretler=$('.isaretler');
-  var vw,vh,S,W,yolH,yolCul,Wu,Wo,mobil,sonW=0,sonH=0,tirW=1,aktif=-1;
+  var plakalar=[],rotaTir,rotaDolu,vw,vh,S,W,yolH,yolCul,Wu,Wo,mobil,sonW=0,sonH=0,tirW=1,aktif=-1;
 
   function sinir(x,a,b){return x<a?a:x>b?b:x}
   function lerp(a,b,t){return a+(b-a)*t}
@@ -564,7 +604,11 @@ a{color:inherit}
     iz.style.width=W+'px';
     isaretler.innerHTML=duraklar.map(function(_,i){return '<i style="top:'+(i*S)+'px"></i>'}).join('');
     isaretler.style.height=(vh+yolCul)+'px';
-    rotaEl.innerHTML=rota.map(function(c,i){return '<i style="left:'+(i/(N-1)*100)+'%" title="'+c.ad+'"></i>'}).join('')+'<b></b>';
+    var poz=function(f){return 'calc(12px + (100% - 24px) * '+f.toFixed(4)+')'};
+    rotaEl.innerHTML='<div class="rota-yol"><span class="rota-dolu"></span></div>'+
+      '<span class="rota-tir"><svg viewBox="0 0 30 14"><rect x="1" y="2" width="18" height="8" rx="1" fill="#fff"/><rect x="1" y="6.6" width="18" height="1.6" fill="#e4572e"/><path d="M20 10V4Q20 2 22 2H26Q28 2 28.5 4L29.2 10Z" fill="#e4572e"/><rect x="22" y="3.4" width="4.6" height="3" rx=".5" fill="#9fd3ea"/><circle cx="5" cy="11.6" r="2" fill="#15191c"/><circle cx="10" cy="11.6" r="2" fill="#15191c"/><circle cx="21.5" cy="11.6" r="2" fill="#15191c"/><circle cx="27" cy="11.6" r="2" fill="#15191c"/></svg></span>'+
+      duraklar.map(function(d,i){return '<button class="plaka" type="button" tabindex="-1" data-i="'+i+'" title="'+d.dataset.sehir+'" style="left:'+poz(i/(N-1))+'">'+d.dataset.plaka+'</button>'}).join('');
+    plakalar=[].slice.call(rotaEl.querySelectorAll('.plaka'));rotaTir=rotaEl.querySelector('.rota-tir');rotaDolu=rotaEl.querySelector('.rota-dolu');aktif=-1;
     if(Math.abs(vw-sonW)>1||Math.abs(vh-sonH)>80){ uzakCiz(); ortaCiz(); yolCiz(); yildizCiz(); sonW=vw; sonH=vh; }
     tirW=tirKutu.getBoundingClientRect().width||300;
     scrollTo(0,p*yolCul);
@@ -579,7 +623,7 @@ a{color:inherit}
     orta.style.transform='translate3d('+(-p*(Wo-vw))+'px,0,0)';
     uzak.style.transform='translate3d('+(-p*(Wu-vw))+'px,0,0)';
     // tekerler
-    var rPx=19*tirW/525, aci=(y/rPx)*57.2958;
+    var rPx=21*tirW/606, aci=(y/rPx)*57.2958;
     tekerler.forEach(function(t){t.style.transform='rotate('+aci.toFixed(1)+'deg)'});
     // gökyüzü ve saat
     gok.style.background='linear-gradient('+renk(p,gokUst)+','+renk(p,gokAlt)+')';
@@ -594,7 +638,8 @@ a{color:inherit}
     var f=p*(N-1), i=Math.min(N-2,Math.floor(f)), t=f-i, km=Math.round(lerp(rota[i].km,rota[i+1].km,t));
     kmEl.textContent=km+' km';
     var en=Math.round(f); sehirEl.textContent=rota[en].ad;
-    var b=rotaEl.querySelector('b'); if(b) b.style.left=(p*100)+'%';
+    if(rotaTir){rotaTir.style.left='calc(12px + (100% - 24px) * '+p.toFixed(4)+')';rotaDolu.style.width=(p*100)+'%'}
+    plakalar.forEach(function(el,k){el.classList.toggle('gecti',k/(N-1)<=p+.001);el.classList.toggle('aktif',k===Math.round(p*(N-1)))});
     if(en!==aktif){aktif=en;var id=duraklar[en].id;navA.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
   }
   function kaydirildi(){
@@ -618,6 +663,7 @@ a{color:inherit}
     var i=idDurak(a.getAttribute('href').slice(1));if(i<0)return;
     e.preventDefault();git(i,true);history.replaceState(null,'','#'+duraklar[i].id);
   });
+  rotaEl.addEventListener('click',function(e){var pl=e.target.closest('.plaka');if(pl)git(+pl.dataset.i,true)});
   document.addEventListener('focusin',function(e){
     var d=e.target.closest&&e.target.closest('.durak');if(!d)return;
     var i=duraklar.indexOf(d);if(Math.abs(scrollY-i*S)>S*.3)git(i,false);
