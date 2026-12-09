@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add('pano','acilis')</script>
+<script>document.documentElement.classList.add('pano','acilis');if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
 <title>Dorse: Nakliye Simülasyonu</title>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Dorse, Türkiye temalı bir nakliye şirketi yönetme oyunu. İstanbul'dan tek tırla başla, filonu büyüt, sezon liglerinde yarış.">
@@ -900,7 +900,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var i=idDurak(a.getAttribute('href').slice(1));if(i<0)return;
-    e.preventDefault();git(i,true);history.replaceState(null,'','#'+duraklar[i].id);
+    e.preventDefault();git(i,true);
   });
   rotaEl.addEventListener('click',function(e){var pl=e.target.closest('.plaka');if(pl)git(+pl.dataset.i,true)});
   document.addEventListener('focusin',function(e){
@@ -1083,14 +1083,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     R.classList.remove('kokpit-gel');if(typeof dokunKilit==='function')removeEventListener('touchmove',dokunKilit);
     kontak.classList.add('cikis');R.classList.remove('kontak-acik');kontakAcik=false;
     sahneGel();
-    try{sessionStorage.setItem('dorseKontak','1')}catch(e){}
-    var h=idDurak(location.hash.slice(1));if(h>0)git(h,false);
     setTimeout(function(){kontak.hidden=true},1200);
     if(kontak.contains(document.activeElement))document.activeElement.blur();
   }
-  var dahaOnce=false;try{dahaOnce=!!sessionStorage.getItem('dorseKontak')}catch(e){}
-  if(dahaOnce){kontak.hidden=true}
-  else{
+  // Her girişte en baştan: kaldığı yerden devam yok, karşılama her seferinde gelir
+  try{sessionStorage.removeItem('dorseKontak')}catch(e){}
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  scrollTo(0,0);
+  addEventListener('load',function(){if(kontakAcik)scrollTo(0,0)});
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+  {
     kontakAcik=true;R.classList.add('kontak-acik');panelCiz();animDongu();
     $('#kontakBtn').addEventListener('click',function(){kontakCevir(true)});
     $('#sessizBtn').addEventListener('click',function(){kontakCevir(false)});
@@ -1098,7 +1100,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var dokunKilit=function(e){if(kontakAcik)e.preventDefault();else removeEventListener('touchmove',dokunKilit)};addEventListener('touchmove',dokunKilit,{passive:false});
     setTimeout(function(){var b=$('#kontakBtn');if(b&&kontakAcik)b.focus({preventScroll:true})},50);
   }
-  if(!kontakAcik){var h=idDurak(location.hash.slice(1));if(h>0)git(h,false)}
 
   /* ================= Açılış perdesi, sahne girişi, çerez kartı ================= */
   var sahneGeldi=false;
