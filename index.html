@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add('pano','acilis');if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
+<script>document.documentElement.classList.add('pano','acilis');if(matchMedia('(hover:none) and (pointer:coarse)').matches)document.documentElement.classList.add('dokun');if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
 <title>Dorse: Nakliye Simülasyonu</title>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Dorse, Türkiye temalı bir nakliye şirketi yönetme oyunu. İstanbul'dan tek tırla başla, filonu büyüt, sezon liglerinde yarış.">
@@ -148,8 +148,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .giris .slogan,.giris .giris-metin,.kaydir{text-shadow:0 2px 12px rgba(20,10,40,.6)}
 .giris .giris-metin{font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:rgba(255,255,255,.9);max-width:34em;margin:0}
 .kaydir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:800;font-size:14px;color:#fff;letter-spacing:.04em}
-.kaydir b{display:inline-block;animation:it 1.4s ease-in-out infinite}
-@keyframes it{50%{transform:translateX(8px)}}
+/* Kaydırma ipucu: masaüstünde fare tekerleği (aşağı), dokunmatikte parmak izi (yukarı) */
+.kaydir-ikon{position:relative;flex:none;width:20px;height:30px;border:2px solid #fff;border-radius:11px}
+.kaydir-ikon i{position:absolute;left:50%;top:5px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:tekerlek 1.6s ease-in-out infinite}
+@keyframes tekerlek{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.kaydir-dokun{display:none}
+@media (hover:none) and (pointer:coarse){.kaydir-masa{display:none}.kaydir-dokun{display:inline}.kaydir-ikon{width:16px;height:34px;border-color:rgba(255,255,255,.55)}.kaydir-ikon i{top:auto;bottom:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;animation-name:parmak}}
+@keyframes parmak{0%{transform:translateY(0);opacity:0}15%{opacity:1}75%{transform:translateY(-18px);opacity:1}100%{transform:translateY(-18px);opacity:0}}
 
 /* Geliştirici */
 .mola{max-width:390px;background:rgba(255,255,255,.96);color:var(--koyu);border-radius:18px;padding:16px 20px 18px;border:1px solid rgba(255,255,255,.7);
@@ -182,7 +187,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .kontak-acik,.kontak-acik body{overflow:hidden}
 .hud{transition:opacity .7s ease}
 .kontak-acik .hud{opacity:0;pointer-events:none;transition:none}
-.kontak-acik .tir-kutu .govde,.kontak-acik .kaydir b{animation:none}
+.kontak-acik .tir-kutu .govde,.kontak-acik .kaydir-ikon i{animation:none}
 .cam{flex:1 1 auto;min-height:90px;position:relative;border-style:solid;border-color:#0e1317;border-width:clamp(22px,4vh,40px) clamp(14px,2vw,28px) 0;
   background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 38%,rgba(255,255,255,0) 46%),rgba(8,12,28,.18);box-shadow:inset 0 0 80px rgba(0,0,0,.55)}
 .ayna{position:absolute;left:50%;top:-4px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
@@ -291,6 +296,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .perde.kalkiyor::before,.perde.kalkiyor::after{transform:none;opacity:0}
 }
 
+/* Dokunmatik: tarayıcı adres çubuğu yön değişiminde açılıp kapanınca ekran boyu değişir. Önceden bu, kaydırma oranını
+   ve sahne yüksekliğini oynatıyordu (ileri-geri kaydırırken takılma). Artık sahne sabit boyda alta yaslı, kartlar ilk
+   ekran boyunda, kaydırma ilerlemesi de piksel cinsinden (yolculuk uzunluğu) ölçülür; çubuk ne yaparsa yapsın değişmez. */
+.pano.dokun .sahne{top:auto;height:100vh;height:100lvh}
+.pano.dokun .duraklar{top:auto;height:var(--kartH,100%)}
+.pano.dokun.kaydir-css #yolKatman,.pano.dokun.kaydir-css .duraklar-iz,.pano.dokun.kaydir-css #orta,.pano.dokun.kaydir-css #uzak,.pano.dokun.kaydir-css .tir .teker,.pano.dokun.kaydir-css .gok-k+.gok-k,.pano.dokun.kaydir-css .ortu.alaca{animation-range:0px calc(var(--kayYol)*1px)}
+.pano.dokun.kaydir-css .ortu.gece,.pano.dokun.kaydir-css #yildizlar{animation-range:calc(var(--kayYol)*.8px) calc(var(--kayYol)*.96px)}
 /* Kaydırmaya bağlı katmanlar: destekleyen tarayıcıda doğrudan GPU'da (animation-timeline) */
 .gok-k{position:absolute;inset:0}
 .gok-k+.gok-k{opacity:0}
@@ -361,7 +373,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .direkler,.direk-ince{height:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .bulut,.kaydir b,.tir-kutu .govde,.suruyor .duman i,.magaza::after{animation:none}
+  .bulut,.kaydir-ikon i,.tir-kutu .govde,.suruyor .duman i,.magaza::after{animation:none}
 }
 </style>
 </head>
@@ -493,7 +505,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <h1>Dorse</h1>
       <p class="slogan">Yük senin, yol senin.</p>
       <p class="giris-metin">Türkiye'nin yollarında kendi nakliye şirketini kur. Tek tırla başla, filonu büyüt, sezon liginde zirveye oyna.</p>
-      <span class="kaydir">Kaydır, yola çıkalım <b>→</b></span>
+      <span class="kaydir"><span class="kaydir-ikon" aria-hidden="true"><i></i></span><span class="kaydir-masa">Aşağı kaydır, yola çıkalım</span><span class="kaydir-dokun">Yukarı kaydır, yola çıkalım</span></span>
     </section>
 
     <section class="durak" id="d-sirket" data-plaka="41" data-sehir="Kocaeli" data-km="100">
@@ -605,6 +617,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   R.classList.add('pano');
   // Destekleyen tarayıcılarda katmanları kaydırma doğrudan, ana iş parçacığına uğramadan sürer (takılmaz)
   var cssKaydir=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'));
+  var dokun=R.classList.contains('dokun'),gokKay=0; // dokunmatikte kaydırma aralığı sabit: yolculuk uzunluğu
   R.classList.toggle('kaydir-css',cssKaydir);
   var azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(s){return document.querySelector(s)};
@@ -807,8 +820,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     yolH=parseFloat(getComputedStyle(document.querySelector('.yol')||document.body).height)||Math.min(220,Math.max(118,vh*.24));
     S=mobil?vw:Math.max(vw*.92,760);
     yolCul=S*(N-1); W=yolCul+vw; Wu=vw+yolCul*.22; Wo=vw+yolCul*.5;
-    document.body.style.height=(vh+yolCul)+'px';
-    maks=Math.max(1,document.documentElement.scrollHeight-innerHeight)||yolCul;
+    if(dokun){document.body.style.height='calc(100vh + '+yolCul.toFixed(0)+'px)';R.style.setProperty('--kartH',vh+'px');maks=yolCul}
+    else{document.body.style.height=(vh+yolCul)+'px';maks=Math.max(1,document.documentElement.scrollHeight-innerHeight)||yolCul}
     tirW=Math.min(560,Math.max(250,vw*.38)); var tirSag=Math.max(vw*.02,10)+tirW;
     var kartW=mobil?vw*.86:Math.min(520,vw*.42), kartX=mobil?vw*.07:Math.max(vw*.42,tirSag+28);
     if(!mobil&&kartX+kartW>vw-16)kartW=Math.max(320,vw-16-kartX);
@@ -826,7 +839,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     tirW=tirKutu.getBoundingClientRect().width||tirW;
     R.style.setProperty('--kayYol',yolCul.toFixed(1));R.style.setProperty('--kayOrta',(Wo-vw).toFixed(1));R.style.setProperty('--kayUzak',(Wu-vw).toFixed(1));
     R.style.setProperty('--tekerDeg',(yolCul/(21*tirW/606)*57.2958).toFixed(0));
-    rotaGen=Math.max(0,rotaEl.clientWidth-24);gunesB=gunes.offsetWidth||80;ayB=ay.offsetWidth||50;
+    gokKay=dokun?Math.max(0,($('.sahne').offsetHeight||vh)-vh):0;rotaGen=Math.max(0,rotaEl.clientWidth-24);gunesB=gunes.offsetWidth||80;ayB=ay.offsetWidth||50;
     kartSigdir();
     if(!ilk)scrollTo(0,p*maks);
     onbellek={};guncelle();
@@ -857,11 +870,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     yaz('gece',gece,function(v){R.style.setProperty('--gece',v.toFixed(3))});
     if(!cssKaydir){var alaca=Math.round(Math.max(0,1-Math.abs(p-.8)/.13)*.8*20)/20;yaz('alaca',alaca,function(v){R.style.setProperty('--alaca',v)})}
     var gp=sinir(p/.88,0,1), skyH=vh-yolH, gb=gunesB;
-    gunes.style.transform='translate3d('+(vw*(.08+.84*gp)-gb/2).toFixed(1)+'px,'+(skyH*(.78-.62*Math.sin(Math.PI*gp))-gb/2).toFixed(1)+'px,0)';
+    gunes.style.transform='translate3d('+(vw*(.08+.84*gp)-gb/2).toFixed(1)+'px,'+(gokKay+skyH*(.78-.62*Math.sin(Math.PI*gp))-gb/2).toFixed(1)+'px,0)';
     yaz('gunesG',p>.9?0:1,function(v){gunes.style.opacity=v});
     var ap=sinir((p-.86)/.14,0,1),ab=ayB;
     yaz('ayG',ap>0?Math.min(1,Math.round(ap*30)/10):0,function(v){ay.style.opacity=v});
-    if(ap>0)ay.style.transform='translate3d('+(vw*(.7+.12*ap)-ab/2).toFixed(1)+'px,'+(skyH*(.6-.42*ap)-ab/2).toFixed(1)+'px,0)';
+    if(ap>0)ay.style.transform='translate3d('+(vw*(.7+.12*ap)-ab/2).toFixed(1)+'px,'+(gokKay+skyH*(.6-.42*ap)-ab/2).toFixed(1)+'px,0)';
     var dk=360+Math.round(p*1074);
     yaz('saat',dk,function(){saatEl.textContent=String(Math.floor(dk/60)).padStart(2,'0')+':'+String(dk%60).padStart(2,'0')});
     // km ve şehir
@@ -888,7 +901,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function idDurak(id){for(var i=0;i<N;i++)if(duraklar[i].id===id)return i;return -1}
 
   addEventListener('scroll',kaydirildi,{passive:true});
-  var rt;addEventListener('resize',function(){maks=Math.max(1,document.documentElement.scrollHeight-innerHeight);kaydirildi();clearTimeout(rt);rt=setTimeout(function(){duzen(false)},180)});
+  var rt;addEventListener('resize',function(){if(!dokun)maks=Math.max(1,document.documentElement.scrollHeight-innerHeight);kaydirildi();clearTimeout(rt);rt=setTimeout(function(){duzen(false)},180)});
   addEventListener('orientationchange',function(){setTimeout(function(){duzen(true)},350)});
   addEventListener('wheel',function(e){if(kontakAcik){e.preventDefault();return}if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
   addEventListener('keydown',function(e){
