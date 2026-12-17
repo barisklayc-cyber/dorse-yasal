@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Dorse, Türkiye temalı bir nakliye şirketi yönetme oyunu. İstanbul'dan tek tırla başla, filonu büyüt, sezon liglerinde yarış.">
 <meta name="theme-color" content="#1a2440">
+<meta name="apple-itunes-app" content="app-id=6847009883">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dorseoyun.com.tr/">
 <meta property="og:title" content="Dorse: Nakliye Simülasyonu">
@@ -171,7 +172,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Varış */
 .magazalar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
-.magaza{display:inline-flex;align-items:center;gap:14px;padding:11px 22px 11px 18px;border-radius:14px;background:#0d0f12;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.1;position:relative;overflow:hidden}
+.magaza{display:inline-flex;align-items:center;gap:14px;padding:11px 22px 11px 18px;border-radius:14px;background:#0d0f12;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.1;position:relative;overflow:hidden;text-decoration:none}
+a.magaza:hover,a.magaza:focus-visible{background:#1d2128}
 .magaza>span{display:flex;flex-direction:column}
 .magaza small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd25a;margin-bottom:2px}
 .magaza::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-150%);will-change:transform;animation:parilti 3.6s ease-in-out infinite}
@@ -585,12 +587,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <div class="tabela-ust koyu"><span>Varış</span><span>Km 1470 · Kars</span></div>
         <div class="tabela-govde">
           <h2>Yolculuk App Store'da başlıyor</h2>
-          <p>Dorse iPhone için hazırlanıyor. Yayına çıktığı gün buradan ve App Store üzerinden indirebileceksin.</p>
+          <p>Dorse App Store'da. iPhone'una ücretsiz indir, İstanbul'dan ilk seferine çık.</p>
           <div class="magazalar">
-            <span class="magaza" aria-disabled="true">
+            <a class="magaza" href="https://apps.apple.com/tr/app/id6847009883" target="_blank" rel="noopener">
               <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="5.5" y="18.3" width="5" height="1.7" rx=".85" fill="#fff"/></svg>
-              <span><small>Yakında</small>App Store</span>
-            </span>
+              <span><small>Hemen indir</small>App Store</span>
+            </a>
           </div>
           <ul class="yasal">
             <li><a href="gizlilik.html">Gizlilik Politikası ve KVKK Aydınlatma Metni</a></li>
